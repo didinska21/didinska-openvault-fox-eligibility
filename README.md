@@ -33,7 +33,7 @@ header auth apa pun dijawab lengkap oleh server.
 
 ## Soal private key — baca ini baik-baik
 
-Script ini membaca `wallet.txt` yang **kamu isi sendiri di VPS-mu**,
+Script ini membaca `pkey.txt` yang **kamu isi sendiri di VPS-mu**,
 dan key-nya dipakai untuk **satu hal saja: menurunkan alamat secara
 lokal** (pakai library `ethers`). Setelah itu:
 
@@ -42,7 +42,7 @@ lokal** (pakai library `ethers`). Setelah itu:
 - Key **tidak pernah** dikirim ke server — yang dikirim hanya alamat
   publik, persis seperti situsnya.
 - Key **tidak pernah** dicetak ke layar/log/file hasil. Baris rusak di
-  `wallet.txt` dilaporkan cuma nomor barisnya.
+  `pkey.txt` dilaporkan cuma nomor barisnya.
 - Script **tidak** memanggil endpoint claim dan **tidak** mengirim
   transaksi on-chain apa pun. Cek saja.
 
@@ -52,13 +52,13 @@ sendiri dari nol rawan salah senyap. `ethers` pustaka yang teraudit, dan
 derivasinya di script ini diverifikasi lawan vektor tes terkenal di
 `--selftest`.
 
-**Aturan keras wallet.txt:**
+**Aturan keras pkey.txt:**
 - Isi file itu **hanya di VPS/komputer kamu sendiri**. Jangan pernah
   kirim private key lewat chat, Telegram, atau email — ke siapa pun,
   termasuk ke Potato.
-- `chmod 600 wallet.txt` (script akan memperingatkan keras bila izinnya
+- `chmod 600 pkey.txt` (script akan memperingatkan keras bila izinnya
   terbuka).
-- `wallet.txt` sudah masuk `.gitignore` — jangan di-commit, jangan
+- `pkey.txt` sudah masuk `.gitignore` — jangan di-commit, jangan
   di-upload ke mana pun.
 
 ## Jalanin
@@ -67,14 +67,14 @@ derivasinya di script ini diverifikasi lawan vektor tes terkenal di
 npm install                  # sekali saja — mengambil ethers
 node check.js --selftest     # tes offline (derivasi alamat + parser)
 
-cp wallet.example.txt wallet.txt
-chmod 600 wallet.txt
-# edit wallet.txt: hapus baris contoh, isi private key kamu, 1 per baris
+cp pkey.example.txt pkey.txt
+chmod 600 pkey.txt
+# edit pkey.txt: hapus baris contoh, isi private key kamu, 1 per baris
 
-node check.js                # cek semua wallet di wallet.txt
+node check.js                # cek semua wallet di pkey.txt
 ```
 
-Format `wallet.txt` — satu key per baris, pilih gaya mana pun:
+Format `pkey.txt` — satu key per baris, pilih gaya mana pun:
 
 ```
 0x<private key hex 64>
@@ -87,6 +87,11 @@ Baris kosong & `#` komentar diabaikan. Alamat yang sama dari key yang
 ditulis dua kali dicek sekali (dedup berdasarkan alamat turunan).
 Baris yang tidak berisi key valid dicatat `INVALID baris N` — isinya
 tidak ditampilkan.
+
+Catatan nama file: nama resminya sekarang `pkey.txt`. Bila `pkey.txt`
+tidak ada tapi `wallet.txt` lama masih ada, script tetap memakai
+`wallet.txt` itu sambil mencetak catatan — tapi ganti namanya jadi
+`pkey.txt`. Nama file lain tetap bisa ditunjuk dengan `--file`.
 
 Tidak mau pakai key sama sekali juga bisa — cek alamat publik langsung:
 

@@ -22,7 +22,7 @@
  * TIDAK ADA signature login di alur ini — tidak ada nonce, tidak ada
  * SIWE, tidak ada header Authorization. "Connect wallet" di situs cuma
  * cara browser mengambil alamatmu. Karena itu script ini:
- *   - membaca private key dari wallet.txt HANYA untuk menurunkan
+ *   - membaca private key dari pkey.txt HANYA untuk menurunkan
  *     alamat secara LOKAL (ethers.Wallet -> .address),
  *   - TIDAK PERNAH menandatangani apa pun (endpoint-nya tidak meminta),
  *   - TIDAK PERNAH mengirim key ke mana pun — yang dikirim ke server
@@ -39,8 +39,8 @@
  *
  * Usage:
  *   npm install                                # sekali saja (ethers)
- *   node check.js                              # baca wallet.txt di folder ini
- *   node check.js --file wallet.txt [--json] [--out hasil.txt]
+ *   node check.js                              # baca pkey.txt di folder ini
+ *   node check.js --file pkey.txt [--json] [--out hasil.txt]
  *   node check.js 0xAlamatPublik              # cek 1 alamat, tanpa key
  *   node check.js --selftest                   # tes offline
  *
@@ -56,7 +56,7 @@ const API_BASE = "https://openvault.art";
 const CHECK_PATH = "/api/fox/check";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36";
 
-// ------------------------------------------------------------ parsing wallet.txt
+// ------------------------------------------------------------ parsing pkey.txt
 // Satu key per baris. Format yang diterima:
 //   <64 hex>  |  0x<64 hex>  |  label,<key>  |  label: <key>  |  label <key>
 // Baris kosong & baris mulai # diabaikan. Baris rusak -> INVALID, dan yang
@@ -345,7 +345,7 @@ function selftest() {
   ).address;
   console.assert(v2 === "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF", v2);
 
-  // 2) Parser wallet.txt: bare, label koma, label titik-dua, komentar,
+  // 2) Parser pkey.txt: bare, label koma, label titik-dua, komentar,
   //    duplikat (key sama ditulis ulang), baris rusak.
   const sample = [
     "# komentar",
@@ -393,7 +393,7 @@ function selftest() {
   console.assert(txt.startsWith(TXT_HEADER), txt);
   console.assert(txt.split("\n")[1].startsWith("1 | 0xBBB | ELIG"), txt);
 
-  console.log("SELFTEST OK — derivasi alamat (2 vektor) + parser wallet.txt + vonis + formatter cocok ✔");
+  console.log("SELFTEST OK — derivasi alamat (2 vektor) + parser pkey.txt + vonis + formatter cocok ✔");
   return 0;
 }
 
@@ -402,12 +402,12 @@ function usage() {
   console.log(`OpenVault Fox — Eligibility Checker (free mint Foxes, Ethereum)
 
 Pakai:
-  node check.js [--file wallet.txt] [--json] [--out hasil.txt]
+  node check.js [--file pkey.txt] [--json] [--out hasil.txt]
                 [--concurrency 3] [--no-progress] [--no-sort] [--no-out]
   node check.js 0xAlamatPublik [--json]     # cek 1 alamat, tanpa key
   node check.js --selftest
 
-wallet.txt = satu private key per baris (hex 64, 0x boleh),
+pkey.txt = satu private key per baris (hex 64, 0x boleh),
 atau "label,pvkey" / "label: pvkey". Key HANYA dipakai menurunkan
 alamat secara lokal — tidak ditandatangani, tidak dikirim ke server.
 Hasil batch otomatis tersimpan ke hasil.txt (kecuali --no-out);
@@ -541,13 +541,26 @@ async function main() {
     return code;
   }
 
-  // ---- mode wallet.txt
-  walletFile = walletFile || "wallet.txt";
+  // ---- mode pkey.txt (nama resmi; fallback ke wallet.txt lama bila ada)
+  let usedFallback = false;
+  if (!walletFile) {
+    if (fs.existsSync(path.resolve("pkey.txt"))) {
+      walletFile = "pkey.txt";
+    } else if (fs.existsSync(path.resolve("wallet.txt"))) {
+      walletFile = "wallet.txt";
+      usedFallback = true;
+    } else {
+      walletFile = "pkey.txt";
+    }
+  }
   const walletPath = path.resolve(walletFile);
   if (!fs.existsSync(walletPath)) {
     usage();
-    console.log(`\nFile ${walletFile} tidak ditemukan di folder ini. Buat file itu, isi satu private key per baris (lihat wallet.example.txt), chmod 600, lalu jalankan lagi. Key jangan pernah dikirim lewat chat.`);
+    console.log(`\nFile pkey.txt tidak ditemukan di folder ini. Buat file itu, isi satu private key per baris (lihat pkey.example.txt), chmod 600 pkey.txt, lalu jalankan lagi. Key jangan pernah dikirim lewat chat.`);
     return 2;
+  }
+  if (usedFallback) {
+    console.log(`Catatan: pkey.txt tidak ditemukan, memakai wallet.txt yang ada — nama resminya sekarang pkey.txt. Ganti nama file itu jadi pkey.txt.`);
   }
   // Peringatan izin file: key di dalam file ini — jangan sampai kebaca orang lain.
   try {
@@ -564,7 +577,7 @@ async function main() {
     console.error(`INVALID: baris ${inv.line} di ${walletFile} tidak berisi private key yang valid (isi baris tidak ditampilkan demi keamanan).`);
   }
   if (!entries.length) {
-    console.log(`Tidak ada wallet valid di ${walletFile} (${invalid.length} baris invalid). Periksa formatnya — lihat wallet.example.txt.`);
+    console.log(`Tidak ada wallet valid di ${walletFile} (${invalid.length} baris invalid). Periksa formatnya — lihat pkey.example.txt.`);
     return 2;
   }
   if (!jsonOut) {

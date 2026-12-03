@@ -1,5 +1,5 @@
 # ================================================================
-# CONTOH FORMAT wallet.txt — INI **BUKAN** FILE ASLI KAMU.
+# CONTOH FORMAT pkey.txt — INI **BUKAN** FILE ASLI KAMU.
 #
 # Baris aktif di bawah memakai private key VEKTOR TES TERKENAL
 # 0x000...001 (kunci contoh publik di dokumentasi kripto, alamatnya
@@ -7,13 +7,13 @@
 # semua orang tahu, jangan pernah menyimpan dana di alamatnya.
 #
 # Untuk file ASLI:
-#   1) Salin contoh ini jadi wallet.txt
+#   1) Salin contoh ini jadi pkey.txt
 #   2) HAPUS baris contohnya, ganti dengan private key KAMU SENDIRI,
 #      satu key per baris. Isi file itu HANYA di VPS/komputer kamu
 #      sendiri — JANGAN kirim key lewat chat, Telegram, atau email
 #      ke siapa pun, termasuk ke Potato.
-#   3) Jalankan:  chmod 600 wallet.txt
-#   4) wallet.txt TIDAK ikut git (sudah di .gitignore). Jangan commit.
+#   3) Jalankan:  chmod 600 pkey.txt
+#   4) pkey.txt TIDAK ikut git (sudah di .gitignore). Jangan commit.
 #
 # Format per baris (pilih salah satu):
 #   <private key hex 64, dengan atau tanpa 0x>
