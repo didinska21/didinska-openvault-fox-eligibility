@@ -1,6 +1,7 @@
 node_modules/
 wallet.txt
 pkey.txt
+proxies.txt
 hasil.txt
 hasil.csv
 hasil.json

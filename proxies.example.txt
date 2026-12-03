@@ -1,0 +1,24 @@
+# ============================================================
+# CONTOH FILE PROXY — INI PLACEHOLDER PALSU, BUKAN PROXY ASLI.
+# Salin file ini jadi proxies.txt lalu isi dengan proxy kamu
+# SENDIRI di VPS-mu:
+#
+#   cp proxies.example.txt proxies.txt
+#   chmod 600 proxies.txt
+#
+# PERINGATAN KERAS:
+# - proxies.txt berisi KREDENSIAL proxy. Jangan pernah commit
+#   file itu (sudah masuk .gitignore), jangan upload, dan jangan
+#   kirim isinya lewat chat / Telegram / email ke siapa pun.
+# - Baris di bawah ini contoh format saja — ganti semuanya.
+# ============================================================
+#
+# Satu proxy per baris. Format yang diterima:
+#   http://user:pass@host:port
+#   host:port
+#   host:port:user:pass
+#
+# Contoh (PALSU):
+http://user:pass@proxy-contoh:8080
+# host-contoh:3128
+# host-contoh:3128:user:pass
