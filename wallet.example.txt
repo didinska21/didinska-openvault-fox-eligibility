@@ -1,0 +1,24 @@
+# ================================================================
+# CONTOH FORMAT wallet.txt — INI **BUKAN** FILE ASLI KAMU.
+#
+# Baris aktif di bawah memakai private key VEKTOR TES TERKENAL
+# 0x000...001 (kunci contoh publik di dokumentasi kripto, alamatnya
+# 0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf). Kunci ini PUBLIK —
+# semua orang tahu, jangan pernah menyimpan dana di alamatnya.
+#
+# Untuk file ASLI:
+#   1) Salin contoh ini jadi wallet.txt
+#   2) HAPUS baris contohnya, ganti dengan private key KAMU SENDIRI,
+#      satu key per baris. Isi file itu HANYA di VPS/komputer kamu
+#      sendiri — JANGAN kirim key lewat chat, Telegram, atau email
+#      ke siapa pun, termasuk ke Potato.
+#   3) Jalankan:  chmod 600 wallet.txt
+#   4) wallet.txt TIDAK ikut git (sudah di .gitignore). Jangan commit.
+#
+# Format per baris (pilih salah satu):
+#   <private key hex 64, dengan atau tanpa 0x>
+#   label,<private key>
+#   label: <private key>
+# Baris kosong dan baris mulai # diabaikan.
+# ================================================================
+0x0000000000000000000000000000000000000000000000000000000000000001

@@ -1,0 +1,10 @@
+node_modules/
+wallet.txt
+hasil.txt
+hasil.csv
+hasil.json
+hasil-*.txt
+rea-live/
+rea-output.json
+bundle-sha256.txt
+.env
